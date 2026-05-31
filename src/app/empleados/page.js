@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Navbar from "../components/Navbar";
 
-// Validador oficial del dígito verificador de la cédula ecuatoriana (Módulo 10)
+// Validador oficial del dígito verificador de la cédula 
 const validarCedulaEcuatoriana = (cedula) => {
     // Debe tener exactamente 10 dígitos numéricos
     if (!/^\d{10}$/.test(cedula)) {
         return false;
     }
 
-    // Código de provincia (primeros dos dígitos) entre 01 y 24, o 30 (registro consular)
+    // Código de provincia 
     const provincia = parseInt(cedula.substring(0, 2), 10);
     if (provincia < 1 || (provincia > 24 && provincia !== 30)) {
         return false;
@@ -23,7 +23,6 @@ const validarCedulaEcuatoriana = (cedula) => {
         return false;
     }
 
-    // Algoritmo de Coeficientes (2, 1, 2, 1, 2, 1, 2, 1, 2)
     const coeficientes = [2, 1, 2, 1, 2, 1, 2, 1, 2];
     let suma = 0;
 
@@ -262,7 +261,6 @@ export default function Empleados() {
             <Navbar />
             <div className="container mt-4 mb-5 fade-in">
                 
-                {/* Header Actions */}
                 <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
                     <div>
                         <h2 className="fw-bold text-slate-900 mb-1">Panel de Control</h2>
@@ -287,20 +285,17 @@ export default function Empleados() {
                     </div>
                 </div>
 
-                {/* Main Content Card */}
                 <div className="card shadow-sm">
                     <div className="card-header bg-white py-3">
                         <div className="row align-items-center gap-3 gap-md-0">
                             
-                            {/* Card Title & Badge */}
                             <div className="col-md-6 d-flex align-items-center gap-2">
                                 <h5 className="fw-bold mb-0 text-slate-900">Listado de Empleados</h5>
-                                <span className="badge bg-indigo-50 text-indigo-600 rounded-pill px-2.5 py-1.5 small font-weight-medium">
+                                <span className="badge bg-light text-dark rounded-pill px-2 py-1">
                                     {empleadosFiltrados.length} {empleadosFiltrados.length === 1 ? 'registro' : 'registros'}
                                 </span>
                             </div>
                             
-                            {/* Real-time Search Input */}
                             <div className="col-md-6">
                                 <div className="input-group">
                                     <span className="input-group-text bg-white border-end-0 py-2 text-muted">
@@ -417,7 +412,6 @@ export default function Empleados() {
 
             </div>
 
-            {/* Premium Registration/Editing Modal */}
             {mostrarModal && (
                 <>
                     <div className="modal-backdrop fade show"></div>
@@ -425,7 +419,6 @@ export default function Empleados() {
                         <div className="modal-dialog modal-dialog-centered modal-lg">
                             <div className="modal-content border-0 shadow-lg">
                                 
-                                {/* Modal Header */}
                                 <div className="modal-header bg-light">
                                     <div className="d-flex align-items-center gap-2">
                                         <div className="bg-primary bg-opacity-10 p-2 rounded-3 text-primary">
@@ -447,11 +440,9 @@ export default function Empleados() {
                                     />
                                 </div>
 
-                                {/* Modal Body with 2-Column Responsive Grid */}
                                 <div className="modal-body p-4">
                                     <div className="row g-3">
                                         
-                                        {/* Cédula field */}
                                         <div className="col-md-6">
                                             <label className="form-label">Cédula</label>
                                             <input
@@ -463,7 +454,6 @@ export default function Empleados() {
                                             <div className="invalid-feedback">{errores.cedula}</div>
                                         </div>
 
-                                        {/* Tipo Sangre field */}
                                         <div className="col-md-6">
                                             <label className="form-label">Tipo de Sangre</label>
                                             <input
@@ -475,7 +465,6 @@ export default function Empleados() {
                                             <div className="invalid-feedback">{errores.tipoSangre}</div>
                                         </div>
 
-                                        {/* Nombre field */}
                                         <div className="col-md-6">
                                             <label className="form-label">Nombres</label>
                                             <input
@@ -487,7 +476,6 @@ export default function Empleados() {
                                             <div className="invalid-feedback">{errores.nombre}</div>
                                         </div>
 
-                                        {/* Apellido field */}
                                         <div className="col-md-6">
                                             <label className="form-label">Apellidos</label>
                                             <input
@@ -499,7 +487,6 @@ export default function Empleados() {
                                             <div className="invalid-feedback">{errores.apellido}</div>
                                         </div>
 
-                                        {/* Dirección field (Full width) */}
                                         <div className="col-12">
                                             <label className="form-label">Dirección Domiciliaria</label>
                                             <input
@@ -511,7 +498,6 @@ export default function Empleados() {
                                             <div className="invalid-feedback">{errores.direccion}</div>
                                         </div>
 
-                                        {/* Teléfono field */}
                                         <div className="col-md-6">
                                             <label className="form-label">Número de Teléfono</label>
                                             <input
@@ -523,7 +509,6 @@ export default function Empleados() {
                                             <div className="invalid-feedback">{errores.telefono}</div>
                                         </div>
 
-                                        {/* Sueldo field */}
                                         <div className="col-md-6">
                                             <label className="form-label">Sueldo Mensual ($)</label>
                                             <div className="input-group">
@@ -543,7 +528,6 @@ export default function Empleados() {
                                     </div>
                                 </div>
 
-                                {/* Modal Footer */}
                                 <div className="modal-footer bg-light">
                                     <button
                                         className="btn btn-light px-4 border"
