@@ -1,36 +1,128 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gestión de Empleados
 
-## Getting Started
+Sistema web desarrollado con Next.js y PostgreSQL para la gestión de empleados mediante operaciones CRUD (Crear, Consultar, Actualizar y Eliminar).
 
-First, run the development server:
+## Tecnologías Utilizadas
+
+- Next.js
+- React
+- PostgreSQL
+- Bootstrap 5
+- SweetAlert2
+- Node.js
+
+## Funcionalidades
+
+### Autenticación
+
+- Inicio de sesión mediante correo y contraseña.
+- Validación de credenciales desde PostgreSQL.
+
+### Gestión de Empleados
+
+- Registrar empleados.
+- Consultar empleados.
+- Actualizar empleados.
+- Eliminar empleados.
+- Confirmación de eliminación mediante SweetAlert2.
+
+## Instalación
+
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/AnthonyD0104/gestion_empleados.git
+```
+
+### Ingresar al proyecto
+
+```bash
+cd gestion_empleados
+```
+
+### Instalar dependencias
+
+```bash
+npm install
+```
+
+### Crear la base de datos
+
+Crear una base de datos llamada:
+
+```sql
+empleado
+```
+
+### Ejecutar el script SQL
+
+El script de creación de tablas se encuentra en:
+
+```text
+database/empleado.sql
+```
+
+### Configurar la conexión a PostgreSQL
+
+Editar el archivo:
+
+```text
+lib/db.js
+```
+
+Ejemplo:
+
+```javascript
+import { Pool } from "pg";
+
+const pool = new Pool({
+    user: "postgres",
+    host: "localhost",
+    database: "empleado",
+    password: "admin",
+    port: 5433,
+});
+
+export default pool;
+```
+
+### Ejecutar el proyecto
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir en el navegador:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Usuario de Prueba
 
-## Learn More
+| Correo | Contraseña |
+|---------|---------|
+| admin@admin.com | 123456 |
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura del Proyecto
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+app/
+├── api/
+│   ├── empleados/
+│   └── login/
+├── empleados/
+└── components/
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+database/
+└── empleado.sql
 
-## Deploy on Vercel
+lib/
+└── db.js
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Autor
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Anthony Dávila
+
+Proyecto desarrollado para la asignatura de Desarrollo Web y Aplicaciones Móviles.
