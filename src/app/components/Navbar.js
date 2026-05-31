@@ -36,14 +36,12 @@ export default function Navbar() {
         });
     };
 
-    // Lectura defensiva con soporte para campos de BD (usu_correo, usu_nombre) y fallbacks
     const emailExistent = usuario?.correo || usuario?.usu_correo || "";
     const nombreExistent = usuario?.nombre || usuario?.usu_nombre || "";
     
     const emailToDisplay = emailExistent || "admin@sistema.com";
     const nombreToDisplay = nombreExistent || "Administrador";
 
-    // Obtener inicial de forma segura
     let inicial = "A";
     if (nombreExistent && typeof nombreExistent === "string" && nombreExistent.length > 0) {
         inicial = nombreExistent.charAt(0).toUpperCase();
@@ -54,7 +52,6 @@ export default function Navbar() {
     return (
         <nav className="navbar navbar-dark navbar-custom sticky-top">
             <div className="container">
-                {/* Brand & Logo */}
                 <div className="d-flex align-items-center gap-2">
                     <svg 
                         xmlns="http://www.w3.org/2000/svg" 
@@ -78,19 +75,17 @@ export default function Navbar() {
                     </span>
                 </div>
 
-                {/* Session & Logout Button */}
+                {/* Session y Logout Button */}
                 <div className="d-flex align-items-center gap-3">
                     {usuario && (
                         <div className="d-flex align-items-center gap-2 border-end border-secondary border-opacity-20 pe-3">
-                            {/* Avatar circle */}
                             <div 
                                 className="d-inline-flex align-items-center justify-content-center bg-indigo-950 text-indigo-300 rounded-circle text-center small fw-bold" 
                                 style={{ width: "32px", height: "32px", border: "1px solid rgba(199, 210, 254, 0.2)" }}
                             >
                                 {inicial}
                             </div>
-                            
-                            {/* User details (Hidden on mobile) */}
+                        
                             <div className="d-none d-md-flex flex-column text-start" style={{ lineHeight: "1.2" }}>
                                 <span className="text-white fw-semibold" style={{ fontSize: "0.85rem" }}>
                                     {nombreToDisplay}
@@ -118,4 +113,4 @@ export default function Navbar() {
             </div>
         </nav>
     );
-}
+}
